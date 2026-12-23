@@ -1,10 +1,12 @@
 # Checksum field finder
 
-Given examples of a binary record, find candidate locations for a byte-wise affine checksum, choose an additional observation that distinguishes the remaining explanations and emit a C99 function for a resolved payload rule.
+Locate a checksum field in binary records by comparing examples from a file writer. When several byte layouts fit, the tool suggests one more observation. Once the payload rule is resolved, it can emit a C99 function.
+
+The [BZip2 example](examples/bzip2) shows how one observation distinguishes competing layouts. The [ZIP tests](check_probe_cli.py) cover stored and deflated members. The supported family is byte-wise affine checksums such as CRCs.
 
 ## Try the BZip2 example
 
-Use Python 3.10 or newer. The finder uses the standard library. From the repository root run
+Use Python 3.10 or newer. The finder uses the standard library. From the repository or [release](https://github.com/Bender1011001/checksum-field-finder/releases/tag/v0.1.0) root, run
 
 ```console
 python find_record_crc.py examples/bzip2/training.jsonl examples/bzip2/validation.jsonl --width 32 --head 24 --tail 0 --probes examples/bzip2/pool.jsonl

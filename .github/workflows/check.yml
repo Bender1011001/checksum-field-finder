@@ -1,0 +1,19 @@
+name: ZIP and BZip2 examples
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: gcc --version
+      - run: python check_probe_cli.py
+      - name: Compile the C99 example from the README
+        run: |
+          python find_record_crc.py examples/bzip2/training.jsonl examples/bzip2/validation.jsonl --width 32 --head 24 --tail 0 --probes examples/bzip2/pool.jsonl --reveal 4 10 b50486f0 --emit-c "$RUNNER_TEMP/bzip2.c"
+          gcc -std=c99 -c "$RUNNER_TEMP/bzip2.c" -o "$RUNNER_TEMP/bzip2.o"
